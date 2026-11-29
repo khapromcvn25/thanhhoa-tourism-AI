@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Landmark, Map, MessageCircle, Mountain, Shuffle, Utensils } from 'lucide-react';
+import { ArrowRight, ExternalLink, Landmark, Map, MessageCircle, Mountain, Shuffle, Utensils, Youtube } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import SafeImage from '@/components/common/SafeImage';
 import WeatherWidget from '@/components/common/WeatherWidget';
@@ -11,24 +11,83 @@ import usePageTitle from '@/hooks/usePageTitle';
 import { CATEGORIES, ROUTES } from '@/config/routes';
 import { openChat } from '@/lib/chatBus';
 
+const VIDEO_INFO = {
+  id: 'VKdf0T2mzcs',
+  url: 'https://www.youtube.com/watch?v=VKdf0T2mzcs',
+  channel: 'TRUYỀN HÌNH VIỆT TRAVEL',
+};
+
+const VIDEO_COPY = {
+  vi: {
+    eyebrow: 'Video giới thiệu',
+    title: 'Sắc màu văn hóa xứ Thanh',
+    subtitle: 'Toàn cảnh thiên nhiên, biển Sầm Sơn, Thành Nhà Hồ, Lam Kinh, Bến En, Suối cá thần và Pù Luông qua thước phim sống động.',
+    videoTitle: 'Sắc màu văn hóa xứ Thanh (Thanh Hóa)',
+    sourceLabel: 'Nguồn video',
+    watchOnYoutube: 'Xem trên YouTube',
+  },
+  en: {
+    eyebrow: 'Featured Video',
+    title: 'Cultural Colors of Thanh Hoa',
+    subtitle: 'A vivid aerial journey across Sam Son Beach, Ho Dynasty Citadel, Lam Kinh, Ben En, Sacred Fish Stream, and Pu Luong.',
+    videoTitle: 'Cultural Colors of Thanh Hoa',
+    sourceLabel: 'Video source',
+    watchOnYoutube: 'Watch on YouTube',
+  },
+  ja: {
+    eyebrow: '紹介動画',
+    title: 'タインホアの文化と自然の彩り',
+    subtitle: 'サムソンビーチ、胡朝城塞、ラムキン、ベンエン国立公園、プルオンの美しい風景を映像でご覧ください。',
+    videoTitle: 'タインホアの文化と自然の彩り',
+    sourceLabel: '動画提供元',
+    watchOnYoutube: 'YouTubeで見る',
+  },
+  ko: {
+    eyebrow: '소개 영상',
+    title: '타인호아 문화의 다채로운 빛깔',
+    subtitle: '삼선 해변, 호 왕조 성채, 람킨, 벤엔 국립공원, 푸루옹의 아름다운 풍경을 생생한 영상으로 만나보세요.',
+    videoTitle: '타인호아 문화의 다채로운 빛깔',
+    sourceLabel: '영상 출처',
+    watchOnYoutube: 'YouTube에서 보기',
+  },
+  zh: {
+    eyebrow: '精选视频',
+    title: '清化文化与风光掠影',
+    subtitle: '通过高清航拍镜头饱览岑山海滩、胡朝城堡、蓝京遗址、本恩国家公园与蒲良梯田之美。',
+    videoTitle: '清化文化与风光掠影',
+    sourceLabel: '视频来源',
+    watchOnYoutube: '在 YouTube 观看',
+  },
+  fr: {
+    eyebrow: 'Vidéo de présentation',
+    title: 'Couleurs culturelles de Thanh Hoa',
+    subtitle: 'Découvrez en images la plage de Sam Son, la citadelle de la dynastie Ho, Lam Kinh, Ben En et Pu Luong.',
+    videoTitle: 'Couleurs culturelles de Thanh Hoa',
+    sourceLabel: 'Source vidéo',
+    watchOnYoutube: 'Voir sur YouTube',
+  },
+};
+
 const WHY_ITEMS = [
   { key: 'nature', Icon: Mountain },
   { key: 'heritage', Icon: Landmark },
   { key: 'food', Icon: Utensils },
 ];
 
-function SectionHeading({ eyebrow, title, subtitle, className = '' }) {
+function SectionHeading({ eyebrow, title, subtitle, center = false, className = '' }) {
   return (
-    <div data-aos="fade-up" className={className}>
+    <div data-aos="fade-up" className={`${center ? 'mx-auto text-center' : ''} ${className}`.trim()}>
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-3 max-w-2xl text-3xl sm:text-4xl">{title}</h2>
-      {subtitle && <p className="mt-4 max-w-2xl text-muted">{subtitle}</p>}
+      <h2 className={`mt-3 max-w-2xl text-3xl sm:text-4xl ${center ? 'mx-auto' : ''}`}>{title}</h2>
+      {subtitle && <p className={`mt-4 max-w-2xl text-muted ${center ? 'mx-auto' : ''}`}>{subtitle}</p>}
     </div>
   );
 }
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const langKey = (i18n.resolvedLanguage || i18n.language || 'vi').slice(0, 2);
+  const videoCopy = VIDEO_COPY[langKey] || VIDEO_COPY.vi;
   const navigate = useNavigate();
   const { places, status, reload, byCategory } = usePlaces();
   const { recent, clearRecent } = useUserPlaces();
@@ -109,6 +168,52 @@ export default function Home() {
                 {t('home.hero.ctaRandom')}
               </button>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* Video giới thiệu Thanh Hóa */}
+      <section className="border-b bg-surface-2">
+        <div className="container-page py-16 sm:py-20">
+          <SectionHeading
+            center
+            eyebrow={videoCopy.eyebrow}
+            title={videoCopy.title}
+            subtitle={videoCopy.subtitle}
+          />
+          <div
+            data-aos="fade-up"
+            className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-3xl border bg-surface shadow-card"
+          >
+            <div className="aspect-video w-full bg-black">
+              <iframe
+                src={`https://www.youtube.com/embed/${VIDEO_INFO.id}?rel=0`}
+                title={videoCopy.videoTitle}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-4 text-sm">
+              <div className="flex items-center gap-2 text-muted">
+                <Youtube className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+                <span>
+                  <strong className="font-semibold text-fg">{videoCopy.sourceLabel}:</strong>{' '}
+                  {VIDEO_INFO.channel} (YouTube) — {videoCopy.videoTitle}
+                </span>
+              </div>
+              <a
+                href={VIDEO_INFO.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-medium text-brand hover:underline"
+              >
+                {videoCopy.watchOnYoutube}
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
