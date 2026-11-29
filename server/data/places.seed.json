@@ -168,14 +168,14 @@
         ]
       },
       "images": [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A3i_bi%E1%BB%83n_S%E1%BA%A7m_S%C6%A1n_%E1%BB%9F_Thanh_H%C3%B3a.jpg?width=1600",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/B%E1%BA%BFn_thuy%E1%BB%81n_S%E1%BA%A7m_S%C6%A1n.jpg?width=1600"
+        "https://static.vinwonders.com/production/du-lich-sam-son-mua-nao-dep.jpg",
+        "https://static.vinwonders.com/production/bai-bien-sam-son-o-dau.jpg"
       ],
       "coordinates": {
         "lat": 19.739,
         "lng": 105.904
       },
-      "updatedAt": "2026-11-11T00:00:00.000Z"
+      "updatedAt": "2026-11-29T12:06:00.000Z"
     },
     {
       "slug": "ben-en",
@@ -252,12 +252,14 @@
           "Havre de paix proche de la ville"
         ]
       },
-      "images": [],
+      "images": [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Lake_Song_Muc.jpg/960px-Lake_Song_Muc.jpg"
+      ],
       "coordinates": {
         "lat": 19.55,
         "lng": 105.44
       },
-      "updatedAt": "2026-11-11T00:00:00.000Z"
+      "updatedAt": "2026-11-22T11:53:58.728Z"
     },
     {
       "slug": "cam-luong",
@@ -334,12 +336,14 @@
           "Respect des lieux : ne pas pêcher, ne pas jeter de déchets"
         ]
       },
-      "images": [],
+      "images": [
+        "https://upload.wikimedia.org/wikipedia/commons/4/40/Suoi_ca_Cam_Luong.jpg?utm_source=vi.wikipedia.org&utm_campaign=index&utm_content=original"
+      ],
       "coordinates": {
         "lat": 20.21,
         "lng": 105.49
       },
-      "updatedAt": "2026-11-11T00:00:00.000Z"
+      "updatedAt": "2026-11-22T11:55:20.111Z"
     },
     {
       "slug": "nem-chua",
@@ -670,14 +674,14 @@
         ]
       },
       "images": [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Ho_dynasty's_citadel%2C_Vietnam.jpg?width=1600",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Tay_Do_castle_South_gate.JPG?width=1600"
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9Duf-agFIhPHM1p9KpY78nywxElM8jAWU0WX2arHiugV_dmk4KKnu-qJw&s=10",
+        "https://image.sggp.org.vn/1200x630/Uploaded/2026/lcgkcwvo/2023_11_14/1-9587.jpg.webp"
       ],
       "coordinates": {
         "lat": 20.075,
         "lng": 105.6
       },
-      "updatedAt": "2026-11-11T00:00:00.000Z"
+      "updatedAt": "2026-11-29T12:06:00.000Z"
     },
     {
       "slug": "lam-kinh",
