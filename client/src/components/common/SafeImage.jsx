@@ -29,6 +29,7 @@ export default function SafeImage({ src, alt = '', width = 800, eager = false, c
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
+      referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
       {...rest}
